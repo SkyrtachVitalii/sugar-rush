@@ -1,0 +1,14 @@
+@keyframes candy-moving2 {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    transform: translate(calc(-50% + 4px), calc(-50% - 4px));
+  }
+  75% {
+    transform: translate(calc(-50% - 4px), calc(-50% + 4px));
+  }
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}

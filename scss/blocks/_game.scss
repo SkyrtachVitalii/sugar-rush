@@ -1,0 +1,201 @@
+@use "../animations/fade-in";
+@use "../animations/drop";
+@use "../animations/winPulse";
+@use "../animations/rain";
+@use "../animations/explode";
+@use "../animations/boomAppear";
+
+.game {
+  background-image: image-set(
+    url("/img/mainContainer/gameBg_1x.webp") 1x,
+    url("/img/mainContainer/gameBg_2x.webp") 2x
+  );
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+
+  inline-size: clamp(
+    550px,
+    calc(550px + (256 * (100vw - 1100px) / 820)),
+    806px
+  );
+  aspect-ratio: 851/570;
+  block-size: auto;
+  z-index: 0;
+
+  --vw-freeze-1100: calc(max(100vw, 1100px) / 100);
+
+  --spin-dur: 1s;
+  --drop-dur: 0.3s;
+  --gap: 0.05s;
+  position: relative;
+  z-index: 10;
+  &__wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  &__decorImg {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    height: auto;
+
+    &--1 {
+      left: -55px;
+      bottom: 38px;
+      width: clamp(200px, calc(20.9978vw + 78.8429px), 482px);
+      transform: translate(-50%, 50%);
+    }
+    &--2 {
+      right: 0;
+      top: 10%;
+      width: clamp(200px, calc(10.42vw + 139.9px), 340px);
+      transform: translate(50%, -50%);
+    }
+  }
+  &__pad {
+    position: absolute;
+    inset: 0;
+
+    //42 48
+    //62 90
+    padding-block: clamp(46px, calc(3.23 * var(--vw-freeze-1100)), 62px)
+      clamp(60px, calc(4.69 * var(--vw-freeze-1100)), 90px);
+    padding-inline: clamp(74px, calc(5.52 * var(--vw-freeze-1100)), 106px)
+      clamp(76px, calc(5.63 * var(--vw-freeze-1100)), 108px);
+    font-size: clamp(12px, calc(1 * var(--vw-freeze-1100)), 18px);
+
+    display: grid;
+  }
+  &__container {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    overflow: hidden;
+  }
+  &__col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center; /* центрування по горизонталі */
+    gap: 4px;
+    margin-top: 4px;
+  }
+  &__colImg {
+    inline-size: 91%;
+    aspect-ratio: 29/18;
+    will-change: transform, opacity;
+    transform: translateY(0);
+    opacity: 1;
+    margin: 0 auto;
+    display: block;
+  }
+  &__colOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2; /* гарантуємо, що СТИКЕР зверху */
+  }
+}
+
+.game__colImg.drop {
+  animation: drop var(--drop-dur) ease-in forwards;
+  animation-delay: calc(var(--gap) * var(--order));
+  will-change: transform;
+}
+.mainContent__btn[disabled] {
+  cursor: not-allowed;
+}
+
+.game__colImg.rain-in {
+  transform: translateY(-800%);
+  opacity: 0; /* <- базово приховані до старту анімації */
+  animation: rain var(--drop-dur) ease-in forwards;
+  animation-delay: calc(var(--gap) * var(--order));
+  will-change: transform, opacity;
+}
+
+.game.win .game__colImg.is-win {
+  animation: winPulse 0.9s ease-in-out 0s 2 alternate;
+  outline: 3px solid rgba(255, 221, 0, 0.8);
+  border-radius: 8px;
+}
+
+.mainContent__btn.is-locked {
+  pointer-events: none;
+}
+
+.game__colOverlay .game__colImg {
+  inline-size: 93%;
+  block-size: 89%;
+}
+
+.game__colOverlay .overlay-sticker {
+  // inline-size: 93%;
+  // block-size: 89%;
+  opacity: 0;
+  animation: fade-in 1800ms ease-out forwards; /* у тебе вже є fade-in */
+}
+
+@media (max-width: 576px) {
+  .game {
+    block-size: auto;
+    padding: 0;
+    position: relative;
+    left: 50%;
+    transform: translate(-50%, 0);
+    container-type: size;
+    width: 100%;
+
+    font-size: clamp(10px, 1cqw, 12px);
+
+    &__decorImg {
+      &--1 {
+        display: none;
+      }
+      &--2 {
+        display: none;
+      }
+    }
+    &__pad {
+      padding-inline: clamp(40px, calc(40px + (100vw - 360px) * 0.12037), 66px);
+      padding-block: clamp(22px, calc(22px + (100vw - 360px) * 0.08333), 40px)
+        clamp(36px, calc(36px + (100vw - 360px) * 0.09259), 56px);
+    }
+    &__container {
+      display: grid;
+      align-content: center;
+    }
+    &__col {
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    &__colImg {
+      block-size: 96%;
+    }
+  }
+
+  @supports not (width: 1cqw) {
+    .game {
+      padding-block: 7px;
+      padding-inline: 6px;
+      font-size: 12px;
+    }
+    .game__col {
+      padding-inline: 6px;
+    }
+    @supports not (width: 1cqw) {
+      .game__container {
+        padding-block: clamp(8px, 6.05cqw, 32px) clamp(8px, 6.39cqw, 36px);
+      }
+    }
+  }
+}

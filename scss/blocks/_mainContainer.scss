@@ -1,0 +1,140 @@
+@use "../animations/lighting";
+@use "../animations/person-moving";
+@use "../animations/candyMoving";
+@use "../animations/candyMoving2";
+
+.mainContainer {
+  width: 100vw;
+  height: 100dvh;
+  padding-inline: clamp(16px, calc(16px + (64 * (100vw - 360px) / 1560)), 80px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-image: image-set(
+    url("/img/mainContainer/bg_1920_1x.webp") 1x,
+    url("/img/mainContainer/bg_1920_2x.webp") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+  color: #fff;
+  font-family: "Sofia Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  &__person {
+    position: absolute;
+    -webkit-transform-origin: center;
+    transform-origin: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 4;
+    animation: candy-moving 4s linear 0s infinite normal both;
+    &--1 {
+      width: 6vw;
+      top: 12%;
+      left: 62%;
+    }
+    &--2 {
+      width: 5vw;
+      bottom: 6%;
+      right: 0%;
+      animation-direction: reverse;
+      animation-duration: 6s;
+    }
+    &--3 {
+      width: 4vw;
+      bottom: -5%;
+      left: 40%;
+      animation-direction: reverse;
+      animation-duration: 3s;
+    }
+  }
+  &__shadow {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    width: 100%;
+    &--top {
+      top: 0;
+      display: none;
+    }
+    &--bottom {
+      bottom: 0;
+    }
+  }
+  &__decorImgBeforeShadow {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+    height: 100dvh;
+    z-index: 2;
+  }
+}
+
+@media (max-width: 1366px) {
+  .mainContainer {
+    background-image: image-set(
+      url("/img/mainContainer/bg_1366_1x.webp") 1x,
+      url("/img/mainContainer/bg_1366_2x.webp") 2x
+    );
+  }
+}
+@media (max-width: 1023px) {
+  .mainContainer {
+    &__person {
+      &--1 {
+        top: 7%;
+        left: 68%;
+      }
+      &--3 {
+        bottom: -3%;
+      }
+    }
+  }
+}
+@media (max-width: 576px) {
+  .mainContainer {
+    background-image: image-set(
+      url("/img/mainContainer/bg_576_1x.webp") 1x,
+      url("/img/mainContainer/bg_576_2x.webp") 2x
+    );
+    &__person {
+      z-index: 3;
+      &--1 {
+        width: 12vw;
+        top: 15%;
+        left: 10%;
+      }
+      &--2 {
+        width: 12vw;
+        bottom: 25%;
+        right: -11%;
+      }
+      &--3 {
+        display: none;
+      }
+    }
+    &__shadow {
+      &--top {
+        display: block;
+        height: 58dvh;
+        width: 100%;
+      }
+      &--bottom {
+        height: 55dvh;
+        width: 100%;
+      }
+    }
+    &__decorImgBeforeShadow {
+      top: initial;
+      bottom: 0;
+      height: 58vh;
+      width: 100vw;
+    }
+  }
+}
